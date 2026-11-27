@@ -13,9 +13,9 @@ public final class QueueStatistics {
     }
 
     public void record(double elapsedMs, int queuedPackets, boolean reserveOn) {
-        if (elapsedMs <= 0) {
-            return;
-        }
+        if (!Double.isFinite(elapsedMs) || elapsedMs < 0 || queuedPackets < 0 || queuedPackets >= timeByQueueLengthMs.length)
+            throw new IllegalArgumentException("Invalid statistical observation");
+        if (elapsedMs == 0) return;
 
         observedTimeMs += elapsedMs;
         timeByQueueLengthMs[queuedPackets] += elapsedMs;

@@ -12,11 +12,16 @@ public final class NodeA {
     private static final Delay INSTANT = new Delay(0, 0);
 
     private final Place queue = new Place("Queue A", 0);
-    private final Place freeSlots = new Place("Free slots A", 20);
+    private final Place freeSlots;
     private final Place rejected = new Place("Rejected at A", 0);
     private final PetriObject object;
 
     public NodeA(Place arrivalA, Place arrivalB1, Place arrivalB2) {
+        this(arrivalA, arrivalB1, arrivalB2, 20, new Delay(20, 0), new Delay(20, 5));
+    }
+
+    public NodeA(Place arrivalA, Place arrivalB1, Place arrivalB2, int capacity, Delay ab1Delay, Delay ab2Delay) {
+        freeSlots = new Place("Free slots A", capacity);
         Transition admit = new Transition(
                 "Admit at A",
                 50,
@@ -44,9 +49,9 @@ public final class NodeA {
                 admit,
                 reject,
                 dispatch("AB1", ab1Free, ab1Start),
-                transmit("AB1", ab1Free, ab1Start, arrivalB1, new Delay(20, 0)),
+                transmit("AB1", ab1Free, ab1Start, arrivalB1, ab1Delay),
                 dispatch("AB2", ab2Free, ab2Start),
-                transmit("AB2", ab2Free, ab2Start, arrivalB2, new Delay(20, 5))
+                transmit("AB2", ab2Free, ab2Start, arrivalB2, ab2Delay)
         ));
     }
 

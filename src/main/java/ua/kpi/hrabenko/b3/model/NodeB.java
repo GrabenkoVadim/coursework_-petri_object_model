@@ -10,14 +10,13 @@ import ua.kpi.hrabenko.b3.petri.Place;
 import ua.kpi.hrabenko.b3.petri.Transition;
 
 public final class NodeB {
-    private static final int CAPACITY = 25;
     private static final Delay INSTANT = new Delay(0, 0);
-    private static final Delay FAST = new Delay(15, 0);
+    private final Delay fastDelay;
 
     private final Place queueBC1 = new Place("Queue BC1", 0);
     private final Place queueBC2 = new Place("Queue BC2", 0);
 
-    private final Place freeSlots = new Place("Free slots B", CAPACITY);
+    private final Place freeSlots;
     private final Place occupiedSlots = new Place("Occupied slots B", 0);
     private final Place reserveOff = new Place("Reserve off", 1);
     private final Place reserveOn = new Place("Reserve on", 0);
@@ -31,15 +30,23 @@ public final class NodeB {
             int threshold
 
     ) {
-        if (threshold < 1 || threshold > CAPACITY + 1) {
-            throw new IllegalArgumentException("Threshold must be between 1 and 26");
+        this(arrivalB1, arrivalB2, arrivalC1, arrivalC2, threshold, 25,
+                new Delay(25, 3), new Delay(25, 0), new Delay(15, 0));
+    }
+
+    public NodeB(Place arrivalB1, Place arrivalB2, Place arrivalC1, Place arrivalC2,
+                 int threshold, int capacity, Delay bc1Delay, Delay bc2Delay, Delay fastDelay) {
+        this.fastDelay = fastDelay;
+        freeSlots = new Place("Free slots B", capacity);
+        if (threshold < 1 || threshold > capacity + 1) {
+            throw new IllegalArgumentException("Threshold must be between 1 and capacity + 1");
         }
 
         var transitions = new ArrayList<Transition>();
 
-        addRoute(transitions, "BC1", arrivalB1, queueBC1, arrivalC1, new Delay(25, 3));
-        addRoute(transitions, "BC2", arrivalB2, queueBC2, arrivalC2, new Delay(25, 0));
-        if (threshold <= CAPACITY) {
+        addRoute(transitions, "BC1", arrivalB1, queueBC1, arrivalC1, bc1Delay);
+        addRoute(transitions, "BC2", arrivalB2, queueBC2, arrivalC2, bc2Delay);
+        if (threshold <= capacity) {
             transitions.add(new Transition(
                     "Enable reserve", 30, INSTANT,
                     List.of(new Arc(reserveOff, 1)),
@@ -50,7 +57,7 @@ public final class NodeB {
             transitions.add(new Transition(
                     "Disable reserve", 30, INSTANT,
                     List.of(new Arc(reserveOn, 1)),
-                    List.of(new Arc(freeSlots, CAPACITY - threshold + 1)),
+                    List.of(new Arc(freeSlots, capacity - threshold + 1)),
                     List.of(new Arc(reserveOff, 1))
             ));
         }
@@ -110,7 +117,7 @@ public final class NodeB {
         ));
 
         transitions.add(new Transition(
-                "Transmit fast " + line, 25, FAST,
+                "Transmit fast " + line, 25, fastDelay,
                 List.of(new Arc(fastStart, 1)),
                 List.of(),
                 transmissionOutputs
