@@ -1,0 +1,4 @@
+threshold,metric,half_width,tolerance,pass
+26,mean_queue,0.000834733496,0.1000,true
+26,mean_wait_ms,0.455206500381,1.0000,true
+26,reserve_percent,0.000000000000,1.0000,true

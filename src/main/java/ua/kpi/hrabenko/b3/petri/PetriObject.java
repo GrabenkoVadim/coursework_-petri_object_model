@@ -4,15 +4,14 @@ import java.util.*;
 import java.util.function.ObjDoubleConsumer;
 
 public final class PetriObject {
-    private record Completion(double time, long sequence, Transition transition) {}
+    private record Completion(double time, Transition transition) {}
     private final String name;
     private final List<Transition> transitions;
     private final List<Place> places;
     private final PriorityQueue<Completion> calendar = new PriorityQueue<>(
-            Comparator.comparingDouble(Completion::time).thenComparingLong(Completion::sequence));
+            Comparator.comparingDouble(Completion::time));
     private final Map<Transition, SplittableRandom> delayRandoms = new IdentityHashMap<>();
     private SplittableRandom conflictRandom;
-    private long sequence;
 
     public PetriObject(String name, List<Transition> transitions) {
         this.name = Objects.requireNonNull(name);
@@ -20,7 +19,7 @@ public final class PetriObject {
         Set<Place> unique = Collections.newSetFromMap(new IdentityHashMap<>());
         List<Place> ordered = new ArrayList<>();
         for (Transition t : transitions) {
-            for (List<Arc> arcs : List.of(t.inputs(), t.reads(), t.outputs())) {
+            for (List<Arc> arcs : List.of(t.inputs(), t.reads(), t.outputs(), t.startOutputs(), t.inhibitors())) {
                 for (Arc a : arcs) if (unique.add(a.place())) ordered.add(a.place());
             }
         }
@@ -67,7 +66,7 @@ public final class PetriObject {
                 double completion = time + delay;
                 if (!Double.isFinite(completion) || completion <= time)
                     throw new IllegalStateException("Delay does not advance time");
-                calendar.add(new Completion(completion, sequence++, t));
+                calendar.add(new Completion(completion, t));
             }
         }
     }

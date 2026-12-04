@@ -35,7 +35,7 @@ public final class Main {
             for (int threshold=controlOnly ? 26 : 20;threshold<=26;threshold++) {
                 List<RunResult> results = new ArrayList<>();
                 for (int i=0;i<seeds.length;i++) {
-                    RunResult run = run(Configuration.baseline(threshold),WARMUP_MS,threshold == 26 ? 5_000_000 : DURATION_MS,seeds[i]);
+                    RunResult run = run(Configuration.baseline(threshold),WARMUP_MS,controlOnly ? 5_000_000 : DURATION_MS,seeds[i]);
                     results.add(run);
                     for(var e:run.metrics().entrySet()) raw.printf(Locale.ROOT,"%d,%d,%d,%s,%.12f%n",threshold,i+1,seeds[i],e.getKey(),e.getValue());
                 }
@@ -134,7 +134,7 @@ public final class Main {
     private static void writePlan(Path directory)throws IOException {
         try(PrintWriter csv=writer(directory.resolve("plan.csv"))) {
             csv.println("threshold,capacity_A,capacity_B,arrival_min_ms,arrival_max_ms,AB1_ms,AB2_min_ms,AB2_max_ms,BC1_min_ms,BC1_max_ms,BC2_ms,fast_ms,warmup_ms,observation_ms,runs");
-            for(int h=20;h<=26;h++) csv.println(h+",20,25,5,15,20,15,25,22,28,25,15,10000,"+(h==26?5000000:100000)+",30");
+            for(int h=20;h<=26;h++) csv.println(h+",20,25,5,15,20,15,25,22,28,25,15,10000,100000,30");
         }
     }
     private static PrintWriter writer(Path path)throws IOException {

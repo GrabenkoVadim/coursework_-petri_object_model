@@ -1,12 +1,8 @@
 Isolated node B; BC2 input=20; H=20; seed=42; horizon=15.001 exclusive
 t=0.000 START Enable reserve
 t=0.000 COMPLETE Enable reserve
-t=0.000 START Dispatch fast BC2
-t=0.000 COMPLETE Dispatch fast BC2
+t=0.000 START Transmit fast BC2
 t=0.000 START Disable reserve
 t=0.000 COMPLETE Disable reserve
-t=0.000 START Transmit fast BC2
 t=15.000 COMPLETE Transmit fast BC2
-t=15.000 START Dispatch BC2
-t=15.000 COMPLETE Dispatch BC2
 t=15.000 START Transmit BC2

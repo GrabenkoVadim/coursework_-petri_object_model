@@ -1,0 +1,21 @@
+Algorithm: local Petri-object calendars and local priorities; horizon is exclusive.
+warmup_ms=10000 duration_ms=100000 runs=30
+
+Threshold=26 observation_ms=5000000.0
+mean_queue=24.373570 CI=[24.372736,24.374405]
+max_queue=25.000000 CI=[25.000000,25.000000]
+mean_wait_ms=316.237156 CI=[315.781949,316.692362]
+reserve_percent=0.000000 CI=[0.000000,0.000000]
+generated=499999.300000 CI=[499919.333563,500079.266437]
+rejected_A=1222.300000 CI=[1166.824687,1277.775313]
+rejected_B=113409.133333 CI=[112881.899327,113936.367340]
+delivered_BC1=186583.566667 CI=[185969.623545,187197.509788]
+delivered_BC2=198782.333333 CI=[198664.707607,198899.959060]
+delivered_total=385365.900000 CI=[384820.487632,385911.312368]
+reserve_activations=0.000000 CI=[0.000000,0.000000]
+measured_waits=385341.500000 CI=[384796.037312,385886.962688]
+in_system_start=34.566667 CI=[32.807886,36.325448]
+in_system_end=36.533333 CI=[34.632529,38.434138]
+largest_observed_queue=25
+runs_with_B_losses=30
+invariant_checks=41607828

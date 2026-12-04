@@ -14,7 +14,8 @@ public final class WaitingTimeStatistics {
     private final Deque<Double> enteredBC1 = new ArrayDeque<>();
     private final Deque<Double> enteredBC2 = new ArrayDeque<>();
 
-    private double totalWaitMs;
+    private double sumTransmissionStartsMs;
+    private double sumQueueEntriesMs;
     private int measuredPackets;
 
     public WaitingTimeStatistics(
@@ -46,7 +47,8 @@ public final class WaitingTimeStatistics {
     private void recordDeparture(Deque<Double> entryTimes, double timeMs) {
         double enteredAt = entryTimes.removeFirst();
         if (enteredAt >= observationStartMs) {
-            totalWaitMs += timeMs - enteredAt;
+            sumTransmissionStartsMs += timeMs;
+            sumQueueEntriesMs += enteredAt;
             measuredPackets++;
         }
     }
@@ -56,6 +58,6 @@ public final class WaitingTimeStatistics {
     }
 
     public double meanWaitMs() {
-        return totalWaitMs / measuredPackets;
+        return (sumTransmissionStartsMs - sumQueueEntriesMs) / measuredPackets;
     }
 }

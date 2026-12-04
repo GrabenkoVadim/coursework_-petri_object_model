@@ -45,23 +45,20 @@ public final class SimulationModel {
     public long inSystem() {
         long n = nodeA.queuedPackets() + nodeB.queuedPackets() + inTransmission();
         for (Place p : List.of(arrivalA, arrivalB1, arrivalB2, arrivalC1, arrivalC2)) n += p.marking();
-        for (PetriObject o : objects) for (Place p : o.places())
-            if (p.name().startsWith("Start ")) n += p.marking();
         return n;
     }
     public void verify() {
         invariantChecks++;
         check(nodeA.object().place("Free slots A").marking() + nodeA.queuedPackets() == configuration.capacityA(), "A capacity");
         check(nodeB.object().place("Free slots B").marking() + nodeB.queuedPackets() == configuration.capacityB(), "B capacity");
-        check(nodeB.queueBC1().marking() + nodeB.queueBC2().marking() == nodeB.queuedPackets(), "B queue accounting");
         check(nodeB.object().place("Reserve on").marking() + nodeB.object().place("Reserve off").marking() == 1, "Reserve state");
+        check(nodeB.isReserveOn() == (nodeB.queuedPackets() >= configuration.threshold()), "Reserve threshold");
         check(generated.marking() == inSystem() + nodeA.rejectedPackets() + nodeB.rejectedPackets() + nodeC.deliveredPackets(), "Packet balance");
         for (PetriObject o : List.of(nodeA.object(), nodeB.object())) {
             for (Place free : o.places()) if (free.name().endsWith(" free")) {
                 String line = free.name().substring(0, free.name().length()-5);
                 long busy = 0;
                 for (Transition t : o.transitions()) if (t.name().startsWith("Transmit ") && t.name().endsWith(line)) busy += o.pendingCount(t);
-                for (Place p : o.places()) if (p.name().startsWith("Start ") && p.name().endsWith(line)) busy += p.marking();
                 check(free.marking() + busy == 1, "Line " + line);
             }
         }

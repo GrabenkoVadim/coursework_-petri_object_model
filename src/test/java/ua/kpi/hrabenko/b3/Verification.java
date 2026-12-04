@@ -60,16 +60,19 @@ public final class Verification {
                 SimulationEngine e=new SimulationEngine(List.of(new PetriObject("test",List.of(t))),42);
                 e.runUntil(1);require(in.marking()==0&&read.marking()==3&&dest.marking()==0,"read/input");e.runUntil(5.001);require(dest.marking()==2&&read.marking()==3,"output");return "input=0;read=3;output before/after=0/2";
             });
-            test("Locality of priorities","two objects;shared token;priority 1 and 999;100 seeds",1,"both objects win for some seeds",()->{
+            test("Locality of priorities","two objects;shared token;priority 1 and 999;both orders",1,"first object wins in each order",()->{
                 int wins=0;
                 for(int seed=0;seed<100;seed++){
                     Place token=p("shared",1),lo=p("lo",0),hi=p("hi",0);
                     Transition low=new Transition("low",1,new Delay(0,0),List.of(new Arc(token,1)),List.of(),List.of(new Arc(lo,1)));
                     Transition high=new Transition("high",999,new Delay(0,0),List.of(new Arc(token,1)),List.of(),List.of(new Arc(hi,1)));
-                    new SimulationEngine(List.of(new PetriObject("A",List.of(low)),new PetriObject("B",List.of(high))),seed).runUntil(1);
+                    PetriObject a = new PetriObject("A", List.of(low));
+                    PetriObject b = new PetriObject("B", List.of(high));
+                    new SimulationEngine(seed % 2 == 0 ? List.of(a,b) : List.of(b,a),seed).runUntil(1);
                     require(lo.marking()+hi.marking()==1,"shared identity");wins+=lo.marking();
+                    require(lo.marking() == (seed % 2 == 0 ? 1 : 0), "object order");
                 }
-                require(wins>0&&wins<100,"global priority detected");return "both objects win for some seeds;low wins="+wins;
+                return "first object wins in each order;low wins="+wins;
             });
             test("Baseline balances and probabilities","H=20;warmup=10000;observation=100000;seed=42",110000,"all invariants;sum(P)=1;B losses=0",()->{
                 RunResult r=Main.run(Configuration.baseline(20),10000,100000,42);

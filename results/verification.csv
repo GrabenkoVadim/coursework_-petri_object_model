@@ -8,8 +8,8 @@ test,input,time_ms,expected,actual,status
 "Continuation and RNG","H=20;seed=42;split=1234.567",20000.0,"identical full net states at all checkpoints","identical full net states at all checkpoints",PASS
 "Time-weighted statistics","Q=2 for 2ms;Q=4 for 2ms;reserve on 2ms",4.0,"mean=3;max=4;reserve=0.5;P2=P4=0.5","mean=3;max=4;reserve=0.5;P2=P4=0.5",PASS
 "Weighted and read arcs","input=2;read=3;weights=2/3;delay=5",5.001,"input=0;read=3;output before/after=0/2","input=0;read=3;output before/after=0/2",PASS
-"Locality of priorities","two objects;shared token;priority 1 and 999;100 seeds",1.0,"both objects win for some seeds","both objects win for some seeds;low wins=48",PASS
-"Baseline balances and probabilities","H=20;warmup=10000;observation=100000;seed=42",110000.0,"all invariants;sum(P)=1;B losses=0","all invariants;sum(P)=1;B losses=0;checks=32948",PASS
-"No reserve","H=26;seed=42",30000.0,"reserve=0;B losses positive;balances hold","reserve=0;B losses=724;balances hold",PASS
+"Locality of priorities","two objects;shared token;priority 1 and 999;both orders",1.0,"first object wins in each order","first object wins in each order;low wins=50",PASS
+"Baseline balances and probabilities","H=20;warmup=10000;observation=100000;seed=42",110000.0,"all invariants;sum(P)=1;B losses=0","all invariants;sum(P)=1;B losses=0;checks=32952",PASS
+"No reserve","H=26;seed=42",30000.0,"reserve=0;B losses positive;balances hold","reserve=0;B losses=629;balances hold",PASS
 "Low load","interarrival=100 deterministic;seed=42",10000.0,"queue=0;wait=0;reserve=0;no losses","queue=0;wait=0;reserve=0;no losses",PASS
 "Empty isolated net","B1=B2=0;H=20",100.0,"no events;no queue;no losses;reserve off","no events;no queue;no losses;reserve off",PASS

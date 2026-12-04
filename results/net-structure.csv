@@ -8,72 +8,54 @@ Node A,Admit at A,50,0.000000,0.000000,input,Free slots A,1,20
 Node A,Admit at A,50,0.000000,0.000000,output,Queue A,1,0
 Node A,Reject at A,40,0.000000,0.000000,input,Arrival A,1,0
 Node A,Reject at A,40,0.000000,0.000000,output,Rejected at A,1,0
-Node A,Dispatch AB1,10,0.000000,0.000000,input,Queue A,1,0
-Node A,Dispatch AB1,10,0.000000,0.000000,input,AB1 free,1,1
-Node A,Dispatch AB1,10,0.000000,0.000000,output,Free slots A,1,20
-Node A,Dispatch AB1,10,0.000000,0.000000,output,Start AB1,1,0
-Node A,Transmit AB1,25,20.000000,0.000000,input,Start AB1,1,0
-Node A,Transmit AB1,25,20.000000,0.000000,output,AB1 free,1,1
-Node A,Transmit AB1,25,20.000000,0.000000,output,Arrival B from AB1,1,0
-Node A,Dispatch AB2,10,0.000000,0.000000,input,Queue A,1,0
-Node A,Dispatch AB2,10,0.000000,0.000000,input,AB2 free,1,1
-Node A,Dispatch AB2,10,0.000000,0.000000,output,Free slots A,1,20
-Node A,Dispatch AB2,10,0.000000,0.000000,output,Start AB2,1,0
-Node A,Transmit AB2,25,20.000000,5.000000,input,Start AB2,1,0
-Node A,Transmit AB2,25,20.000000,5.000000,output,AB2 free,1,1
-Node A,Transmit AB2,25,20.000000,5.000000,output,Arrival B from AB2,1,0
+Node A,Transmit AB1,20,20.000000,0.000000,input,Queue A,1,0
+Node A,Transmit AB1,20,20.000000,0.000000,input,AB1 free,1,1
+Node A,Transmit AB1,20,20.000000,0.000000,output,AB1 free,1,1
+Node A,Transmit AB1,20,20.000000,0.000000,output,Arrival B from AB1,1,0
+Node A,Transmit AB1,20,20.000000,0.000000,start_output,Free slots A,1,20
+Node A,Transmit AB2,20,20.000000,5.000000,input,Queue A,1,0
+Node A,Transmit AB2,20,20.000000,5.000000,input,AB2 free,1,1
+Node A,Transmit AB2,20,20.000000,5.000000,output,AB2 free,1,1
+Node A,Transmit AB2,20,20.000000,5.000000,output,Arrival B from AB2,1,0
+Node A,Transmit AB2,20,20.000000,5.000000,start_output,Free slots A,1,20
 Node B,Admit to BC1,50,0.000000,0.000000,input,Arrival B from AB1,1,0
 Node B,Admit to BC1,50,0.000000,0.000000,input,Free slots B,1,25
 Node B,Admit to BC1,50,0.000000,0.000000,output,Queue BC1,1,0
-Node B,Admit to BC1,50,0.000000,0.000000,output,Occupied slots B,1,0
-Node B,Reject for BC1,40,0.000000,0.000000,input,Arrival B from AB1,1,0
-Node B,Reject for BC1,40,0.000000,0.000000,output,Rejected at B,1,0
-Node B,Dispatch BC1,20,0.000000,0.000000,input,Queue BC1,1,0
-Node B,Dispatch BC1,20,0.000000,0.000000,input,Occupied slots B,1,0
-Node B,Dispatch BC1,20,0.000000,0.000000,input,BC1 free,1,1
-Node B,Dispatch BC1,20,0.000000,0.000000,read,Reserve off,1,1
-Node B,Dispatch BC1,20,0.000000,0.000000,output,Free slots B,1,25
-Node B,Dispatch BC1,20,0.000000,0.000000,output,Start BC1,1,0
-Node B,Dispatch fast BC1,20,0.000000,0.000000,input,Queue BC1,1,0
-Node B,Dispatch fast BC1,20,0.000000,0.000000,input,Occupied slots B,1,0
-Node B,Dispatch fast BC1,20,0.000000,0.000000,input,BC1 free,1,1
-Node B,Dispatch fast BC1,20,0.000000,0.000000,read,Reserve on,1,0
-Node B,Dispatch fast BC1,20,0.000000,0.000000,output,Free slots B,1,25
-Node B,Dispatch fast BC1,20,0.000000,0.000000,output,Start fast BC1,1,0
-Node B,Transmit BC1,25,25.000000,3.000000,input,Start BC1,1,0
-Node B,Transmit BC1,25,25.000000,3.000000,output,BC1 free,1,1
-Node B,Transmit BC1,25,25.000000,3.000000,output,Arrival C from BC1,1,0
-Node B,Transmit fast BC1,25,15.000000,0.000000,input,Start fast BC1,1,0
-Node B,Transmit fast BC1,25,15.000000,0.000000,output,BC1 free,1,1
-Node B,Transmit fast BC1,25,15.000000,0.000000,output,Arrival C from BC1,1,0
+Node B,Reject to BC1,40,0.000000,0.000000,input,Arrival B from AB1,1,0
+Node B,Reject to BC1,40,0.000000,0.000000,output,Rejected at B,1,0
 Node B,Admit to BC2,50,0.000000,0.000000,input,Arrival B from AB2,1,0
 Node B,Admit to BC2,50,0.000000,0.000000,input,Free slots B,1,25
 Node B,Admit to BC2,50,0.000000,0.000000,output,Queue BC2,1,0
-Node B,Admit to BC2,50,0.000000,0.000000,output,Occupied slots B,1,0
-Node B,Reject for BC2,40,0.000000,0.000000,input,Arrival B from AB2,1,0
-Node B,Reject for BC2,40,0.000000,0.000000,output,Rejected at B,1,0
-Node B,Dispatch BC2,20,0.000000,0.000000,input,Queue BC2,1,0
-Node B,Dispatch BC2,20,0.000000,0.000000,input,Occupied slots B,1,0
-Node B,Dispatch BC2,20,0.000000,0.000000,input,BC2 free,1,1
-Node B,Dispatch BC2,20,0.000000,0.000000,read,Reserve off,1,1
-Node B,Dispatch BC2,20,0.000000,0.000000,output,Free slots B,1,25
-Node B,Dispatch BC2,20,0.000000,0.000000,output,Start BC2,1,0
-Node B,Dispatch fast BC2,20,0.000000,0.000000,input,Queue BC2,1,0
-Node B,Dispatch fast BC2,20,0.000000,0.000000,input,Occupied slots B,1,0
-Node B,Dispatch fast BC2,20,0.000000,0.000000,input,BC2 free,1,1
-Node B,Dispatch fast BC2,20,0.000000,0.000000,read,Reserve on,1,0
-Node B,Dispatch fast BC2,20,0.000000,0.000000,output,Free slots B,1,25
-Node B,Dispatch fast BC2,20,0.000000,0.000000,output,Start fast BC2,1,0
-Node B,Transmit BC2,25,25.000000,0.000000,input,Start BC2,1,0
-Node B,Transmit BC2,25,25.000000,0.000000,output,BC2 free,1,1
-Node B,Transmit BC2,25,25.000000,0.000000,output,Arrival C from BC2,1,0
-Node B,Transmit fast BC2,25,15.000000,0.000000,input,Start fast BC2,1,0
-Node B,Transmit fast BC2,25,15.000000,0.000000,output,BC2 free,1,1
-Node B,Transmit fast BC2,25,15.000000,0.000000,output,Arrival C from BC2,1,0
+Node B,Reject to BC2,40,0.000000,0.000000,input,Arrival B from AB2,1,0
+Node B,Reject to BC2,40,0.000000,0.000000,output,Rejected at B,1,0
+Node B,Transmit BC1,20,25.000000,3.000000,input,Queue BC1,1,0
+Node B,Transmit BC1,20,25.000000,3.000000,input,BC1 free,1,1
+Node B,Transmit BC1,20,25.000000,3.000000,read,Reserve off,1,1
+Node B,Transmit BC1,20,25.000000,3.000000,output,BC1 free,1,1
+Node B,Transmit BC1,20,25.000000,3.000000,output,Arrival C from BC1,1,0
+Node B,Transmit BC1,20,25.000000,3.000000,start_output,Free slots B,1,25
+Node B,Transmit fast BC1,20,15.000000,0.000000,input,Queue BC1,1,0
+Node B,Transmit fast BC1,20,15.000000,0.000000,input,BC1 free,1,1
+Node B,Transmit fast BC1,20,15.000000,0.000000,read,Reserve on,1,0
+Node B,Transmit fast BC1,20,15.000000,0.000000,output,BC1 free,1,1
+Node B,Transmit fast BC1,20,15.000000,0.000000,output,Arrival C from BC1,1,0
+Node B,Transmit fast BC1,20,15.000000,0.000000,start_output,Free slots B,1,25
+Node B,Transmit BC2,20,25.000000,0.000000,input,Queue BC2,1,0
+Node B,Transmit BC2,20,25.000000,0.000000,input,BC2 free,1,1
+Node B,Transmit BC2,20,25.000000,0.000000,read,Reserve off,1,1
+Node B,Transmit BC2,20,25.000000,0.000000,output,BC2 free,1,1
+Node B,Transmit BC2,20,25.000000,0.000000,output,Arrival C from BC2,1,0
+Node B,Transmit BC2,20,25.000000,0.000000,start_output,Free slots B,1,25
+Node B,Transmit fast BC2,20,15.000000,0.000000,input,Queue BC2,1,0
+Node B,Transmit fast BC2,20,15.000000,0.000000,input,BC2 free,1,1
+Node B,Transmit fast BC2,20,15.000000,0.000000,read,Reserve on,1,0
+Node B,Transmit fast BC2,20,15.000000,0.000000,output,BC2 free,1,1
+Node B,Transmit fast BC2,20,15.000000,0.000000,output,Arrival C from BC2,1,0
+Node B,Transmit fast BC2,20,15.000000,0.000000,start_output,Free slots B,1,25
 Node B,Enable reserve,30,0.000000,0.000000,input,Reserve off,1,1
-Node B,Enable reserve,30,0.000000,0.000000,read,Occupied slots B,20,0
 Node B,Enable reserve,30,0.000000,0.000000,output,Reserve on,1,0
 Node B,Enable reserve,30,0.000000,0.000000,output,Reserve activations,1,0
+Node B,Enable reserve,30,0.000000,0.000000,inhibitor,Free slots B,6,25
 Node B,Disable reserve,30,0.000000,0.000000,input,Reserve on,1,0
 Node B,Disable reserve,30,0.000000,0.000000,read,Free slots B,6,25
 Node B,Disable reserve,30,0.000000,0.000000,output,Reserve off,1,1
